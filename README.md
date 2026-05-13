@@ -46,6 +46,7 @@ Depois, repetir nas telas seguras e comparar.
 
 
 dupla Luis Gustavo e Laura
+
 Eu mudei a forma como o PHP envia os dados para o banco de dados. Antes, o código pegava o que o usuário digitava (como email, senha ou ID) e colava tudo direto dentro do comando SQL.
 Agora, eu estou usando Prepared Statements (comandos preparados). Eu coloco um ? no lugar da variável no SQL e uso a função bind_param para enviar o dado separadamente.
 Por que eu fiz isso? (O Problema):
