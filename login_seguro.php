@@ -1,0 +1,51 @@
+<?php include "config.php"; ?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Vulnerável</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Login Seguro</h1>
+    <p><a href="index.php">Voltar</a></p>
+
+    <form method="POST">
+        <input type="text" name="email" placeholder="Email">
+        <input type="text" name="senha" placeholder="Senha">
+        <button type="submit">Entrar</button>
+    </form>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST["email"];
+    $senha = $_POST["senha"];
+
+// SEGURO: O SQL agora usa '?' no lugar das variáveis
+    $sql = "SELECT * FROM usuarios WHERE email = ? AND senha = ?";
+
+   // Prepara, vincula as variáveis e executa
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ss", $email, $senha);
+    $stmt->execute();
+    
+    // Pega o resultado para o if abaixo
+    $resultado = $stmt->get_result();
+
+    if ($resultado && $resultado->num_rows > 0) {
+        $usuario = $resultado->fetch_assoc();
+        echo "<div class='resultado sucesso'>Login realizado como: <strong>" . htmlspecialchars($usuario["nome"]) . "</strong> (" . htmlspecialchars($usuario["perfil"]) . ")</div>";
+    } else {
+        echo "<div class='resultado erro'>Login ou senha inválidos.</div>";
+    }
+}
+?>
+
+    <h2>Teste didático</h2>
+    <p>No campo email:</p>
+    <pre class="codigo">admin@teste.com' OR '1'='1' #</pre>
+    <p>Senha: qualquer coisa.</p>
+</div>
+</body>
+</html>
